@@ -1,20 +1,18 @@
 package com.cgy.hellomp.service.impl;
 
 import com.cgy.hellomp.entity.User;
-import com.cgy.hellomp.service.UseService;
+import com.cgy.hellomp.service.UserService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 
 import java.util.List;
 
-import static org.junit.jupiter.api.Assertions.*;
-
 @SpringBootTest
 class UseServiceImplTest {
 
     @Autowired
-    private UseService useService;
+    private UserService useService;
 
     @Test
     public void testById() {

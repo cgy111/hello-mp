@@ -1,9 +1,9 @@
 package com.cgy.hellomp.wapper;
 
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
-import com.baomidou.mybatisplus.extension.conditions.query.QueryChainWrapper;
+import com.baomidou.mybatisplus.core.conditions.update.UpdateWrapper;
 import com.cgy.hellomp.entity.User;
-import com.cgy.hellomp.service.UseService;
+import com.cgy.hellomp.service.UserService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -14,7 +14,7 @@ import java.util.List;
 public class WrapperTest {
 
     @Autowired
-    private UseService useService;
+    private UserService useService;
 
     @Test
     public void testQueryWrapper() {
@@ -50,7 +50,12 @@ public class WrapperTest {
 
     @Test
     public void testUpdateWrapper() {
-
+        //将name=Tom的用户的email改为Tom@baobidou.com
+        UpdateWrapper<User> updateWrapper = new UpdateWrapper<>();
+        updateWrapper.eq("name", "Tom").set("email", "Tom@baomidou.com");
+        useService.update(updateWrapper);
     }
+
+
 
 }
